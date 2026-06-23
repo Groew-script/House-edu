@@ -1,0 +1,16 @@
+.vscode/
+
+# Logs
+*.log
+.env
+logs/
+
+
+# Uploads / mídia gerada
+Post/media/
+meuCanal/imagens/
+
+# SO / editor
+Thumbs.db
+Desktop.ini
+

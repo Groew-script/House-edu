@@ -1,0 +1,204 @@
+/* ===== EDITAR VIDEO ===== */
+
+.edit-container {
+    max-width: 600px;
+    margin: 100px auto 40px;
+    padding: 20px;
+}
+
+.edit-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.edit-card h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 32px;
+}
+
+/* Alerts */
+.alert {
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    font-weight: 600;
+    border-left: 4px solid;
+}
+
+.alert-error {
+    background: #FEE2E2;
+    color: #DC2626;
+    border-color: #DC2626;
+}
+
+.alert-success {
+    background: #DCFCE7;
+    color: #16A34A;
+    border-color: #16A34A;
+}
+
+.alert strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* Form */
+.edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 14px 16px;
+    border: 2px solid #E0E5F2;
+    border-radius: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    color: var(--text-dark);
+    background: #F8FAFC;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(0, 74, 173, 0.1);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #94A3B8;
+}
+
+.form-group small {
+    font-size: 12px;
+    color: #94A3B8;
+    margin-top: 6px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Video Preview */
+.video-preview {
+    background: #F8FAFC;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #E0E5F2;
+}
+
+.video-preview h3 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.video-preview video {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.video-preview p {
+    font-size: 13px;
+    color: #64748B;
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.btn {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 74, 173, 0.2);
+}
+
+.btn-secondary {
+    background: #F1F5F9;
+    color: var(--text-dark);
+    border: 2px solid #E0E5F2;
+}
+
+.btn-secondary:hover {
+    background: #E0E5F2;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .edit-container {
+        margin: 80px 10px 20px;
+    }
+
+    .edit-card {
+        padding: 24px;
+    }
+
+    .edit-card h1 {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        font-size: 16px; /* Previne zoom no iOS */
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        flex: 1;
+        padding: 12px 20px;
+    }
+}

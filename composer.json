@@ -1,0 +1,11 @@
+{
+  "name": "houseedu/eco",
+  "description": "House Edu - Plataforma de streaming educacional (PHP)",
+  "type": "project",
+  "require": {
+    "phpmailer/phpmailer": "^6.9"
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}
+
