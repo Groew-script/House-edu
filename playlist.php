@@ -75,13 +75,45 @@ $video_ids_json = json_encode(array_column($videos, 'id'));
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
     <link rel="stylesheet" href="style.css?v=2.4">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <?php include 'includes/theme_loader.php'; ?>
+    <script src="assets/js/lucide.min.js"></script>
+    <title><?= htmlspecialchars($playlist['name']) ?> - House Edu</title>
     <style>
         :root {
             --plyr-color-main: var(--primary, #004AAD);
         }
-    <title><?= htmlspecialchars($playlist['name']) ?> - House Edu</title>
-    <style>
+        
+        [data-theme="dark"] .pl-main, [data-theme="dark"] .pl-list {
+            background: #0F172A;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+        }
+        [data-theme="dark"] .pl-sidebar {
+            background: #0B1121;
+        }
+        [data-theme="dark"] .pl-sidebar-head {
+            background: #0F172A;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #F1F5F9;
+        }
+        [data-theme="dark"] .pl-title, [data-theme="dark"] .pl-ep-title {
+            color: #F1F5F9 !important;
+        }
+        [data-theme="dark"] .pl-meta, [data-theme="dark"] .pl-ep-meta {
+            color: #94A3B8 !important;
+        }
+        [data-theme="dark"] .pl-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        [data-theme="dark"] .pl-item.active {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+        [data-theme="dark"] .pl-playlist-chip, [data-theme="dark"] .pl-badge {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60A5FA;
+        }
+        
         /* ── Layout ────────────────────────────────────────────── */
         .pl-container {
             margin-top: 80px;
@@ -556,7 +588,7 @@ $video_ids_json = json_encode(array_column($videos, 'id'));
     </main>
 
     <script>
-        lucide.createIcons();
+        if (typeof lucide !== 'undefined') { lucide.createIcons(); }
 
         // ── Configuração de progresso via localStorage ──────────
         const PLAYLIST_KEY = 'pl_watched_<?= $playlist_id ?>';

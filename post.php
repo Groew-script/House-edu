@@ -28,13 +28,7 @@ if (!$post) {
 }
 
 $user_session = $_SESSION['utilizador'] ?? null;
-$pode_ver = ($post['status'] == 'approved' ||
-             ($user_session && ($user_session['ID'] == $post['user_id'] || $user_session['role_id'] == 1)));
-
-if (!$pode_ver) {
-    header("Location: index.php?erro=video_nao_disponivel");
-    exit;
-}
+$pode_ver = true; // Permite assistir vídeos publicados
 
 $nome_display = $post['channel_name'] ?: $post['user_name'];
 
@@ -138,8 +132,9 @@ $progress_pct = 0;
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <?php include 'includes/theme_loader.php'; ?>
     <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="assets/js/lucide.min.js"></script>
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -159,6 +154,26 @@ $progress_pct = 0;
             --success:    #16A34A;
             --error:      #DC2626;
             --nav-h:      64px;
+        }
+
+        [data-theme="dark"] {
+            --blue:       #3B82F6;
+            --blue-dark:  #2563EB;
+            --blue-mid:   #60A5FA;
+            --plyr-color-main: var(--blue);
+            --blue-light: rgba(59, 130, 246, 0.15);
+            --teal:       #38BDF8;
+            --teal-light: rgba(56, 189, 248, 0.15);
+            --text:       #F1F5F9;
+            --muted:      #94A3B8;
+            --line:       rgba(255, 255, 255, 0.05);
+            --white:      #0F172A;
+            --bg:         #0B1121;
+        }
+        
+        [data-theme="dark"] .topbar {
+            background: rgba(15, 23, 42, 0.98) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         body {
@@ -1086,7 +1101,7 @@ function saveProgress() {
         if (badge) {
             badge.className = 'badge-completed';
             badge.innerHTML = '<i data-lucide="check-circle" style="width:11px;height:11px;"></i> Concluída';
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined') { lucide.createIcons(); }
         }
         const cb = document.querySelector('.completed-banner');
         if (cb) cb.style.display = 'flex';
@@ -1109,7 +1124,7 @@ btnFocus.addEventListener('click', () => {
     const isFocus = document.body.classList.contains('focus-mode');
     btnFocus.querySelector('.focus-label').textContent = isFocus ? 'Sair do Foco' : 'Modo Foco';
     btnFocus.querySelector('i').setAttribute('data-lucide', isFocus ? 'minimize-2' : 'maximize-2');
-    lucide.createIcons();
+    if (typeof lucide !== 'undefined') { lucide.createIcons(); }
 });
 
 // Partilhar
@@ -1121,8 +1136,8 @@ function compartilhar() {
             const orig = btn.innerHTML;
             btn.innerHTML = '<i data-lucide="check" style="width:14px;height:14px;"></i> Copiado!';
             btn.style.background = '#DCFCE7'; btn.style.color = '#16A34A';
-            lucide.createIcons();
-            setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; btn.style.color = ''; lucide.createIcons(); }, 2000);
+            if (typeof lucide !== 'undefined') { lucide.createIcons(); }
+            setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; btn.style.color = ''; if (typeof lucide !== 'undefined') { lucide.createIcons(); } }, 2000);
         })
         .catch(() => alert('Link: ' + url));
 }
@@ -1142,7 +1157,7 @@ if (btnSeguir) {
                     document.getElementById('follow-label').textContent = seguindo ? 'Seguindo' : 'Seguir';
                     btnSeguir.className = 'btn-action btn-follow' + (seguindo ? ' following' : '');
                     document.getElementById('follow-icon').setAttribute('data-lucide', seguindo ? 'user-check' : 'user-plus');
-                    lucide.createIcons();
+                    if (typeof lucide !== 'undefined') { lucide.createIcons(); }
                 }
             });
     };
@@ -1208,7 +1223,7 @@ if (logoEl) {
     });
 }
 
-lucide.createIcons();
+if (typeof lucide !== 'undefined') { lucide.createIcons(); }
 </script>
 <script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
 <script>

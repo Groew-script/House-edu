@@ -39,6 +39,115 @@
     --transition:     0.3s var(--ease);
 }
 
+[data-theme="dark"] {
+    --primary:        #3B82F6;
+    --primary-light:  #2563EB;
+    --primary-glow:   rgba(59, 130, 246, 0.18);
+    --primary-pale:   rgba(59, 130, 246, 0.06);
+
+    --text-dark:      #F1F5F9;
+    --text-mid:       #CBD5E1;
+    --text-muted:     #94A3B8;
+
+    --bg-main:        #0B1121;
+    --bg-card:        #0F172A;
+    --bg-input:       #1E293B;
+
+    --border-light:   rgba(255, 255, 255, 0.05);
+    --border-focus:   #3B82F6;
+
+    --shadow-card:    0 20px 60px rgba(0, 0, 0, 0.5), 0 4px 16px rgba(0,0,0,0.2);
+    --shadow-btn:     0 8px 24px rgba(0, 0, 0, 0.4);
+    --shadow-hover:   0 16px 40px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="dark"] .navegacao {
+    background: rgba(15, 23, 42, 0.98) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .upload-header {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #334155 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .btn-meu-canal {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #60A5FA;
+}
+[data-theme="dark"] .btn-meu-canal:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .alert-info {
+    background: rgba(59, 130, 246, 0.1) !important;
+    color: #60A5FA !important;
+    border-left-color: #3B82F6 !important;
+}
+
+[data-theme="dark"] .upload-card {
+    border-color: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6), 0 6px 20px rgba(0,0,0,0.4);
+}
+
+[data-theme="dark"] .playlist-toggle-box {
+    background: #0B1121 !important;
+    border-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+[data-theme="dark"] .file-upload-box {
+    background: linear-gradient(160deg, #0B1121 0%, rgba(15, 23, 42, 0.5) 100%) !important;
+    border-color: rgba(255, 255, 255, 0.05) !important;
+}
+[data-theme="dark"] .file-upload-box:hover {
+    border-color: #3B82F6 !important;
+}
+
+[data-theme="dark"] .format-badge {
+    background: rgba(255, 255, 255, 0.05);
+    color: #94A3B8;
+}
+
+[data-theme="dark"] .video-title-card {
+    background: #1E293B;
+    border-color: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .video-title-card:focus-within {
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+[data-theme="dark"] .video-title-card-file {
+    color: #94A3B8;
+}
+
+[data-theme="dark"] .target-playlist-box {
+    background: rgba(59, 130, 246, 0.1) !important;
+    border-color: rgba(59, 130, 246, 0.2) !important;
+}
+[data-theme="dark"] .target-playlist-label {
+    color: #94A3B8 !important;
+}
+[data-theme="dark"] .target-playlist-name {
+    color: #60A5FA !important;
+}
+
+[data-theme="dark"] .info-box {
+    background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%) !important;
+    border-color: rgba(255, 255, 255, 0.05) !important;
+}
+[data-theme="dark"] .info-box h3 {
+    color: #F1F5F9 !important;
+}
+[data-theme="dark"] .info-box li {
+    color: #94A3B8 !important;
+}
+[data-theme="dark"] .info-box li::before {
+    color: #3B82F6 !important;
+}
+
 /* ---------- RESET ---------- */
 *, *::before, *::after {
     box-sizing: border-box;
@@ -150,6 +259,25 @@ body::after {
     border: 1px solid var(--border-light);
 }
 .Logout a:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.btn-meu-canal {
+    background: #F4F7FE;
+    padding: 8px 16px;
+    border-radius: 40px;
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 14px;
+    border: 1px solid #E0E5F2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+    display: inline-block;
+}
+.btn-meu-canal:hover {
     background: var(--primary);
     color: white;
     border-color: var(--primary);
@@ -305,6 +433,50 @@ body::after {
 /* ============================================================
    FILE UPLOAD ZONE
    ============================================================ */
+.playlist-toggle-box {
+    background: #F8FAFC;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid #E2E8F0;
+    margin-bottom: 0;
+}
+.playlist-toggle-title {
+    font-weight: 800;
+    color: var(--text-dark);
+    display: block;
+}
+.playlist-toggle-desc {
+    color: var(--text-muted);
+}
+
+.target-playlist-box {
+    background: #E0F2FE;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid #BAE6FD;
+    margin-bottom: 0;
+}
+.target-playlist-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+.target-playlist-label {
+    font-weight: 800;
+    color: var(--text-dark);
+    display: block;
+}
+.target-playlist-name {
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 700;
+}
+
 .file-upload-label { cursor: pointer; }
 
 .file-upload-box {

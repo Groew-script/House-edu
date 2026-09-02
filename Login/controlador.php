@@ -49,6 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
         ];
         
         $_SESSION['show_welcome'] = true;
+        $_SESSION['tema'] = isset($user['theme_preference']) ? $user['theme_preference'] : 'light';
         $_SESSION['atividade_session_start'] = date('Y-m-d H:i:s');
         
         // Atualiza último acesso

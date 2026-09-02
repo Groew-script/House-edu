@@ -15,6 +15,11 @@ try {
     $stmt_c->execute([$user_id]);
     $meu_canal = $stmt_c->fetch();
 
+    if (!$meu_canal) {
+        header("Location: ../index.php?abrir_modal_canal=1");
+        exit;
+    }
+
     $target_playlist = null;
     if (isset($_GET['playlist_id']) && is_numeric($_GET['playlist_id'])) {
         $stmt_pl = $pdo->prepare("SELECT id, name FROM playlists WHERE id = ? AND user_id = ?");
@@ -35,9 +40,10 @@ try {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css?v=2.3">
-    <link rel="stylesheet" href="Stylepost.css">
+    <link rel="stylesheet" href="Stylepost.css?v=3.2">
+    <?php include '../includes/theme_loader.php'; ?>
     <title>House Edu - Publicar Aula</title>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../assets/js/lucide.min.js"></script>
 </head>
 <body>
     <div class="navegacao">
@@ -50,7 +56,7 @@ try {
 
         <div class="actions">
             <?php if ($meu_canal): ?>
-                <a href="../meuCanal/" title="Ir para meu canal" style="background: #F4F7FE; padding: 8px 16px; border-radius: 40px; font-weight: 700; color: var(--primary); font-size: 14px; border: 1px solid #E0E5F2; text-decoration: none; cursor: pointer; transition: 0.3s; display: inline-block;">
+                <a href="../meuCanal/" title="Ir para meu canal" class="btn-meu-canal">
                     📺 <?= htmlspecialchars($meu_canal['name']) ?>
                 </a>
             <?php endif; ?>
@@ -101,25 +107,25 @@ try {
             <form action="controlador.php" class="upload-form" method="POST" enctype="multipart/form-data">
                 <!-- Opção Playlist / Playlist Alvo -->
                 <?php if ($target_playlist): ?>
-                    <div class="form-group" style="background: #E0F2FE; padding: 16px; border-radius: 12px; border: 1px solid #BAE6FD; margin-bottom: 0;">
+                    <div class="form-group target-playlist-box">
                         <input type="hidden" name="existing_playlist_id" value="<?= $target_playlist['id'] ?>">
                         <div style="display: flex; align-items: center; gap: 12px;">
-                            <div style="width: 40px; height: 40px; background: var(--blue); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white;">
+                            <div class="target-playlist-icon">
                                 <i data-lucide="list-video" class="icon-sm"></i>
                             </div>
                             <div style="flex: 1;">
-                                <span style="font-weight: 800; color: var(--blue-dark); display: block;">Adicionando à Playlist:</span>
-                                <span style="color: var(--blue); font-size: 18px; font-weight: 700;"><?= htmlspecialchars($target_playlist['name']) ?></span>
+                                <span class="target-playlist-label">Adicionando à Playlist:</span>
+                                <span class="target-playlist-name"><?= htmlspecialchars($target_playlist['name']) ?></span>
                             </div>
                         </div>
                     </div>
                 <?php else: ?>
-                    <div class="form-group" style="background: #F8FAFC; padding: 16px; border-radius: 12px; border: 1px solid #E2E8F0; margin-bottom: 0;">
+                    <div class="form-group playlist-toggle-box">
                         <label style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
                             <input type="checkbox" name="is_playlist" id="isPlaylist" style="width: 20px; height: 20px; accent-color: var(--primary);">
                             <div style="flex: 1;">
-                                <span style="font-weight: 800; color: var(--text-dark); display: block;">Criar Nova Playlist</span>
-                                <small style="color: #64748B;">Agrupe múltiplos vídeos em uma coleção. Cada vídeo terá seu próprio título.</small>
+                                <span class="playlist-toggle-title">Criar Nova Playlist</span>
+                                <small class="playlist-toggle-desc">Agrupe múltiplos vídeos em uma coleção. Cada vídeo terá seu próprio título.</small>
                             </div>
                         </label>
                     </div>
@@ -276,7 +282,7 @@ try {
                 btnPublicar.querySelector('span').innerHTML = '<i data-lucide="rocket" class="icon-sm"></i> Publicar Aula';
                 videoTitlesList.style.display = 'none';
             }
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined') { lucide.createIcons(); }
         }
 
         function buildVideoTitles(files) {
@@ -380,6 +386,6 @@ try {
         // ── Init ────────────────────────────────────────────────
         updatePlaylistUI();
     </script>
-<script>lucide.createIcons();</script>
+<script>if (typeof lucide !== 'undefined') { lucide.createIcons(); }</script>
 </body>
 </html>

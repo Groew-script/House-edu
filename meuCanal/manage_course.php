@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css?v=2.5">
     <link rel="stylesheet" href="meuCanal.css?v=7.4">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../assets/js/lucide.min.js"></script>
     <title>Gerenciar Curso - <?= htmlspecialchars($course['title']) ?></title>
     <style>
         .module-card { background: white; border-radius: 20px; padding: 24px; margin-bottom: 24px; border: 1px solid #E0E5F2; }
@@ -197,7 +197,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             document.getElementById('target_module_id').value = mid;
             openModal('modalLesson');
         }
-        lucide.createIcons();
+        if (typeof lucide !== 'undefined') { lucide.createIcons(); }
     </script>
 </body>
 </html>

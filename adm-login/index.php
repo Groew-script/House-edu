@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="adm.css?v=3.0">
     <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../assets/js/lucide.min.js"></script>
 </head>
 <body>
     <!-- Floating background decorative shapes for high-performance premium design -->
@@ -156,7 +156,7 @@
     <!-- Initialize Lucide icons and JavaScript interactive features -->
     <script>
         // Initialize Lucide Icons
-        lucide.createIcons();
+        if (typeof lucide !== 'undefined') { lucide.createIcons(); }
 
         // Interactive password visibility toggle
         const passwordInput = document.getElementById('password');
@@ -172,7 +172,7 @@
                 toggleIcon.setAttribute('data-lucide', 'eye');
             }
             // Re-render Lucide icons for the updated toggle button state
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined') { lucide.createIcons(); }
         });
     </script>
 </body>

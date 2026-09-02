@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="login.css?v=3.0">
     <title>House Edu - Login</title>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../assets/js/lucide.min.js"></script>
 <?php
     // Apenas limpa flags de exibição, não destroi a sessão ativa
     if (session_status() === PHP_SESSION_NONE) {
@@ -196,7 +196,7 @@
 
     <script>
         // Inicializa os ícones do Lucide
-        lucide.createIcons();
+        if (typeof lucide !== 'undefined') { lucide.createIcons(); }
 
         // Alternador de Visibilidade da Senha
         const togglePasswordBtn = document.getElementById('togglePasswordBtn');
@@ -216,7 +216,7 @@
             }
             
             // Recria os ícones do Lucide apenas para este elemento
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined') { lucide.createIcons(); }
         });
 
         // Validação básica do formulário antes de enviar

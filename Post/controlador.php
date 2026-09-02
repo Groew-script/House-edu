@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
 
     $user_id = $_SESSION['utilizador']['ID'];
     $role_id = $_SESSION['utilizador']['role_id'];
-    $status = ($role_id == 1) ? 'approved' : 'pending';
+    $status = 'approved';
     
     // Verifica se o PHP rejeitou o upload por tamanho (antes de checar $_FILES)
     if (!isset($_FILES['item'])) {

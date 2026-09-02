@@ -90,7 +90,7 @@ foreach ($files as $file) {
             $content = str_ireplace('</head>', "    <script src=\"https://unpkg.com/lucide@latest\"></script>\n</head>", $content);
         }
         if (stripos($content, 'lucide.createIcons(') === false && stripos($content, '</body>') !== false) {
-            $content = str_ireplace('</body>', "<script>lucide.createIcons();</script>\n</body>", $content);
+            $content = str_ireplace('</body>', "<script>if (typeof lucide !== 'undefined') { lucide.createIcons(); }</script>\n</body>", $content);
         }
         
         file_put_contents($file, $content);

@@ -84,7 +84,7 @@ $log_file = __DIR__ . '/debug.log';
             margin-top: 10px;
         }
     </style>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../assets/js/lucide.min.js"></script>
 </head>
 <body>
     <div class="container">
@@ -146,6 +146,6 @@ $log_file = __DIR__ . '/debug.log';
             logContent.scrollTop = logContent.scrollHeight;
         }
     </script>
-<script>lucide.createIcons();</script>
+<script>if (typeof lucide !== 'undefined') { lucide.createIcons(); }</script>
 </body>
 </html>

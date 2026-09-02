@@ -15,7 +15,7 @@ if (!isset($_SESSION['email_recuperacao'])) {
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="recuperar.css?v=3.1">
     <title>House Edu - Confirmar Código</title>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../assets/js/lucide.min.js"></script>
 </head>
 <body>
     <div class="floating-shape"></div>
@@ -106,7 +106,7 @@ if (!isset($_SESSION['email_recuperacao'])) {
     </footer>
 
     <script>
-        lucide.createIcons();
+        if (typeof lucide !== 'undefined') { lucide.createIcons(); }
 
         const inputs = document.querySelectorAll('.otp-input');
         const hiddenInput = document.getElementById('hidden-codigo');

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Guia de Recuperação do MySQL / XAMPP Corrompido</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm 15mm 20mm 15mm;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #2d3748;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            font-size: 13px;
+        }
+        .header {
+            border-bottom: 3px solid #3182ce;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+        }
+        h1 {
+            color: #1a202c;
+            font-size: 24px;
+            margin: 0 0 6px 0;
+        }
+        .subtitle {
+            color: #718096;
+            font-size: 13px;
+            margin: 0;
+        }
+        h2 {
+            color: #2b6cb0;
+            font-size: 17px;
+            border-left: 4px solid #3182ce;
+            padding-left: 10px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+        h3 {
+            color: #2d3748;
+            font-size: 14px;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+        p {
+            margin: 0 0 10px 0;
+        }
+        ul, ol {
+            margin: 0 0 15px 0;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        .code-block {
+            background-color: #1a202c;
+            color: #f7fafc;
+            padding: 12px 15px;
+            border-radius: 6px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 11px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            margin: 10px 0 15px 0;
+            box-shadow: inset 0 0 4px rgba(0,0,0,0.5);
+        }
+        .inline-code {
+            background-color: #edf2f7;
+            color: #c53030;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 11.5px;
+        }
+        .alert-box {
+            background-color: #ebf8ff;
+            border-left: 4px solid #3182ce;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .warning-box {
+            background-color: #fffaf0;
+            border-left: 4px solid #dd6b20;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .success-box {
+            background-color: #f0fff4;
+            border-left: 4px solid #38a169;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .badge {
+            display: inline-block;
+            background-color: #3182ce;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .page-break {
+            page-break-before: always;
+        }
+        footer {
+            margin-top: 30px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 10px;
+            text-align: center;
+            font-size: 10px;
+            color: #a0aec0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>🛠️ Manual de Solução e Recuperação: XAMPP MySQL Corrompido</h1>
+        <p class="subtitle">Guia Passo a Passo & Scripts Práticos para Restauração sem Perda de Dados</p>
+    </div>
+
+    <div class="alert-box">
+        <strong>📌 Por que o MySQL corrompe no XAMPP?</strong><br>
+        Normalmente ocorre devido ao encerramento repentino do computador (queda de luz, tela azul, desligamento forçado) enquanto o banco de dados estava gravando arquivos de índice (<span class="inline-code">.MAI</span>, <span class="inline-code">.MAD</span>) ou logs de transação (<span class="inline-code">aria_log</span>, <span class="inline-code">ib_logfile</span>).
+    </div>
+
+    <h2>1. Diagnóstico Rápido</h2>
+    <p>Quando o MySQL não inicia no XAMPP (botão "Start" fica vermelho ou para sozinho):</p>
+    <ol>
+        <li>Abra o arquivo de log para ver o erro exato:<br>
+            <span class="inline-code">C:\xampp\mysql\data\mysql_error.log</span>
+        </li>
+        <li>No PowerShell / CMD, teste a verificação de todas as tabelas:
+            <div class="code-block">C:\xampp\mysql\bin\mysqlcheck.exe -u root --all-databases</div>
+        </li>
+        <li>Se aparecer <span class="inline-code">Error : Incorrect file format</span> ou <span class="inline-code">Corrupt</span> em alguma tabela de sistema (ex: <span class="inline-code">mysql.columns_priv</span>), siga o método abaixo.</li>
+    </ol>
+
+    <h2>2. Solução Rápida: Restauração de Tabelas de Sistema (Recomendada)</h2>
+    <p>Esta solução resolve 90% dos casos de corrupção sem mexer em nenhuma tabela das suas aplicações.</p>
+
+    <h3>Passo 1: Parar o MySQL no XAMPP</h3>
+    <p>Abra o <em>XAMPP Control Panel</em> e clique em <strong>Stop</strong> no MySQL (ou encerre o processo <span class="inline-code">mysqld.exe</span> no Gerenciador de Tarefas).</p>
+
+    <h3>Passo 2: Criar Backup da Pasta Atual</h3>
+    <p>Por segurança, faça uma cópia da pasta <span class="inline-code">C:\xampp\mysql\data</span> chamando-a de <span class="inline-code">C:\xampp\mysql\data_backup</span>.</p>
+
+    <h3>Passo 3: Substituir os Arquivos Corrompidos do Banco `mysql`</h3>
+    <p>O XAMPP mantém uma cópia limpa original de fábrica na pasta <span class="inline-code">C:\xampp\mysql\backup</span>.</p>
+    <p>Copie os arquivos da tabela corrompida (por exemplo, <span class="inline-code">columns_priv.*</span> e <span class="inline-code">proxies_priv.*</span>) da pasta de backup para a pasta data:</p>
+    <div class="code-block"># Comando PowerShell para restaurar a tabela columns_priv do backup original:
+Copy-Item -Path "C:\xampp\mysql\backup\mysql\columns_priv.*" -Destination "C:\xampp\mysql\data\mysql\" -Force
+Copy-Item -Path "C:\xampp\mysql\backup\mysql\proxies_priv.*" -Destination "C:\xampp\mysql\data\mysql\" -Force</div>
+
+    <h3>Passo 4: Iniciar o MySQL e Validar</h3>
+    <p>Clique em <strong>Start</strong> no MySQL pelo XAMPP Control Panel e execute a verificação final:</p>
+    <div class="code-block">C:\xampp\mysql\bin\mysqlcheck.exe -u root --all-databases</div>
+
+    <div class="page-break"></div>
+
+    <h2>3. Solução Completa (Caso o MySQL não inicie de forma alguma)</h2>
+    <div class="warning-box">
+        <strong>⚠️ ATENÇÃO:</strong> Nunca apague o arquivo <span class="inline-code">ibdata1</span> localizado em <span class="inline-code">C:\xampp\mysql\data\ibdata1</span>, pois ele contém o dicionário de dados das tabelas InnoDB dos seus projetos!
+    </div>
+
+    <p>Se a solução rápida não funcionar e o InnoDB estiver corrompido, siga este procedimento padrão e seguro do XAMPP:</p>
+    <ol>
+        <li>Pare o MySQL.</li>
+        <li>Renomeie a pasta <span class="inline-code">C:\xampp\mysql\data</span> para <span class="inline-code">C:\xampp\mysql\data_old</span>.</li>
+        <li>Faça uma cópia da pasta <span class="inline-code">C:\xampp\mysql\backup</span> e renomeie a nova cópia para <span class="inline-code">C:\xampp\mysql\data</span>.</li>
+        <li>Copie todas as suas pastas de bancos de dados da aplicação (ex: <span class="inline-code">houseedu_premium</span>, <span class="inline-code">biblioteca</span>) de <span class="inline-code">data_old</span> para a nova pasta <span class="inline-code">data</span>. <br><em>(Não copie as pastas de sistema: mysql, performance_schema, phpmyadmin).</em></li>
+        <li>Copie o arquivo <span class="inline-code">ibdata1</span> de <span class="inline-code">data_old</span> e cole substituindo o da nova pasta <span class="inline-code">data</span>.</li>
+        <li>Inicie o MySQL pelo XAMPP Control Panel.</li>
+    </ol>
+
+    <h2>4. Script Automático em PowerShell para Restauração Rápida</h2>
+    <p>Você pode salvar o código abaixo em um arquivo chamado <span class="inline-code">Reparar_XAMPP.ps1</span> e executá-lo no PowerShell como Administrador sempre que o MySQL corromper:</p>
+
+    <div class="code-block"># =========================================================
+# SCRIPT DE REPARO AUTOMÁTICO DO MYSQL NO XAMPP
+# =========================================================
+
+Write-Host "1. Encerrando processos do MySQL..." -ForegroundColor Yellow
+Stop-Process -Name "mysqld" -ErrorAction SilentlyContinue
+
+Write-Host "2. Criando backup da pasta data atual..." -ForegroundColor Yellow
+$timestamp = Get-Date -Format "yyyyMMdd_HHmmss"
+$backupFolder = "C:\xampp\mysql\data_backup_$timestamp"
+Copy-Item -Path "C:\xampp\mysql\data" -Destination $backupFolder -Recurse -Force
+Write-Host "Backup criado em: $backupFolder" -ForegroundColor Green
+
+Write-Host "3. Restaurando tabelas de sistema limpas do backup original..." -ForegroundColor Yellow
+Copy-Item -Path "C:\xampp\mysql\backup\mysql\columns_priv.*" -Destination "C:\xampp\mysql\data\mysql\" -Force
+Copy-Item -Path "C:\xampp\mysql\backup\mysql\proxies_priv.*" -Destination "C:\xampp\mysql\data\mysql\" -Force
+
+Write-Host "4. Testando inicializacao do MySQL..." -ForegroundColor Yellow
+$process = Start-Process -FilePath "C:\xampp\mysql\bin\mysqld.exe" -ArgumentList "--console" -PassThru -WindowStyle Hidden
+Start-Sleep -Seconds 4
+
+Write-Host "5. Verificando integridade dos bancos de dados..." -ForegroundColor Yellow
+& "C:\xampp\mysql\bin\mysqlcheck.exe" -u root --all-databases
+
+Write-Host "`nProcesso concluido! Abra o XAMPP Control Panel e inicie o MySQL." -ForegroundColor Green</div>
+
+    <h2>5. Resumo de Comandos Úteis</h2>
+    <ul>
+        <li><strong>Checar integridade:</strong> <span class="inline-code">C:\xampp\mysql\bin\mysqlcheck.exe -u root --all-databases</span></li>
+        <li><strong>Reparar tabela específica (via MySQL CLI):</strong> <span class="inline-code">REPAIR TABLE nome_da_base.nome_da_tabela;</span></li>
+        <li><strong>Desligar MySQL com segurança via terminal:</strong> <span class="inline-code">C:\xampp\mysql\bin\mysqladmin.exe -u root shutdown</span></li>
+    </ul>
+
+    <div class="success-box">
+        <strong>💡 Dica de Prevenção:</strong> Antes de desligar o computador, sempre clique em <strong>Stop</strong> no XAMPP Control Panel para garantir que todas as transações pendentes no disco sejam finalizadas corretamente!
+    </div>
+
+    <footer>
+        Guia de Manutenção XAMPP MySQL • Gerado automaticamente • Guarde este documento para consultas futuras.
+    </footer>
+
+</body>
+</html>

@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css?v=2.5">
     <link rel="stylesheet" href="meuCanal.css?v=7.4">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../assets/js/lucide.min.js"></script>
     <title>Editar Playlist - House Edu</title>
     <style>
         .create-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start; }
@@ -119,6 +119,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </main>
 
-    <script>lucide.createIcons();</script>
+    <script>if (typeof lucide !== 'undefined') { lucide.createIcons(); }</script>
 </body>
 </html>

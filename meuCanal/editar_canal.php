@@ -49,8 +49,9 @@ $erros_msg = [
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/lucide.min.js"></script>
+    <link rel="stylesheet" href="../assets/css/sweetalert2.min.css">
+    <script src="../assets/js/sweetalert2.all.min.js"></script>
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -866,7 +867,7 @@ $erros_msg = [
 </div><!-- /page-wrap -->
 
 <script>
-lucide.createIcons();
+if (typeof lucide !== 'undefined') { lucide.createIcons(); }
 
 /* ── Pré-visualização em tempo real ── */
 const nomeInput  = document.getElementById('nome');

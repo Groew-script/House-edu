@@ -104,7 +104,7 @@ try {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../assets/js/lucide.min.js"></script>
     <title>Editar Perfil — House Edu</title>
     <style>
         :root {
@@ -117,6 +117,41 @@ try {
             --text-muted: #64748B;
             --border-color: #E2E8F0;
             --radius: 24px;
+        }
+
+        [data-theme="dark"] {
+            --primary: #3B82F6;
+            --primary-dark: #2563EB;
+            --primary-light: #60A5FA;
+            --bg-main: #0B1121;
+            --bg-card: #0F172A;
+            --text-dark: #F1F5F9;
+            --text-muted: #94A3B8;
+            --border-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        [data-theme="dark"] .nav-top {
+            background: rgba(15, 23, 42, 0.98) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        [data-theme="dark"] .btn-back-home {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        [data-theme="dark"] .btn-back-home:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        [data-theme="dark"] input {
+            background: #0B1121 !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+            color: #F1F5F9 !important;
+        }
+        [data-theme="dark"] input:focus {
+            border-color: #3B82F6 !important;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2) !important;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -437,7 +472,7 @@ try {
     </div>
 
     <script>
-        lucide.createIcons();
+        if (typeof lucide !== 'undefined') { lucide.createIcons(); }
     </script>
 </body>
 </html>

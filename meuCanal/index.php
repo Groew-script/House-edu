@@ -36,17 +36,24 @@ function tempoRelativo($data) {
     return "há alguns minutos";
 }
 
-function getLikeCounts($videoId, $pdo) {
-    $stmtL = $pdo->prepare("SELECT COUNT(*) as total FROM reactions WHERE video_id = ? AND type = 'like'");
-    $stmtL->execute([$videoId]);
-    $likes = $stmtL->fetch()['total'] ?? 0;
-    $stmtD = $pdo->prepare("SELECT COUNT(*) as total FROM reactions WHERE video_id = ? AND type = 'dislike'");
-    $stmtD->execute([$videoId]);
-    $dislikes = $stmtD->fetch()['total'] ?? 0;
-    return ['likes' => $likes, 'dislikes' => $dislikes];
-}
-
 $total_views = array_sum(array_column($videos, 'views_count'));
+
+// Busca likes/dislikes de todos os vídeos de uma só vez (evita N+1 queries)
+$reactions_map = [];
+if (!empty($videos)) {
+    $video_ids = array_column($videos, 'id');
+    $placeholders = implode(',', array_fill(0, count($video_ids), '?'));
+    $stmt_r = $pdo->prepare(
+        "SELECT video_id, type, COUNT(*) as total 
+         FROM reactions 
+         WHERE video_id IN ($placeholders) 
+         GROUP BY video_id, type"
+    );
+    $stmt_r->execute($video_ids);
+    foreach ($stmt_r->fetchAll() as $row) {
+        $reactions_map[$row['video_id']][$row['type']] = $row['total'];
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -56,10 +63,11 @@ $total_views = array_sum(array_column($videos, 'views_count'));
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css?v=3.1">
+    <?php include '../includes/theme_loader.php'; ?>
+    <link rel="stylesheet" href="../style.css?v=4.6">
     <link rel="stylesheet" href="meuCanal.css?v=7.2">
     <title>House Edu - Meu Canal</title>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../assets/js/lucide.min.js"></script>
 </head>
 <body>
 
@@ -130,6 +138,7 @@ $total_views = array_sum(array_column($videos, 'views_count'));
                 </p>
                 <div class="channel-actions">
                     <button class="btn-primary-action" onclick="window.location.href='../Post/'">＋ Novo Vídeo</button>
+                    <a href="../lives/transmitir.php" class="btn-primary-action" style="background: #EF4444; border-color: #EF4444; color: white; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"><i data-lucide="radio" class="icon-sm"></i> Transmitir Ao Vivo</a>
                     <a href="editar_canal.php" class="btn-secondary-action"><i data-lucide="edit-2" class="icon-sm"></i> Editar perfil</a>
                 </div>
             </div>
@@ -139,12 +148,12 @@ $total_views = array_sum(array_column($videos, 'views_count'));
                 <div class="stat-pill">
                     <span class="stat-icon"><i data-lucide="eye" class="icon-sm"></i></span>
                     <span class="stat-num"><?= number_format($total_views) ?></span>
-                    <span style="color:#64748B;font-weight:400">visualizações</span>
+                    <span style="color: var(--muted); font-weight:400">visualizações</span>
                 </div>
                 <div class="stat-pill">
                     <span class="stat-icon"><i data-lucide="clapperboard" class="icon-sm"></i></span>
                     <span class="stat-num"><?= count($videos) ?></span>
-                    <span style="color:#64748B;font-weight:400">vídeos</span>
+                    <span style="color: var(--muted); font-weight:400">vídeos</span>
                 </div>
             </div>
 
@@ -173,7 +182,7 @@ $total_views = array_sum(array_column($videos, 'views_count'));
                         <a href="../post.php?id=<?= $featured['id'] ?>" class="btn-featured-play"><i data-lucide="play" class="icon-sm"></i> Começar Agora</a>
                     </div>
                     <div class="featured-thumb">
-                        <video muted onmouseover="this.play()" onmouseout="this.pause(); this.currentTime=0;">
+                        <video muted preload="none" poster="../ini_elementos_icon.png" data-thumb="1" onmouseover="this.play()" onmouseout="this.pause(); this.currentTime=0;">
                             <source src="../Post/<?= htmlspecialchars($featured['video_path']) ?>">
                         </video>
                     </div>
@@ -181,14 +190,16 @@ $total_views = array_sum(array_column($videos, 'views_count'));
 
                 <div class="videos-grid">
                     <?php foreach ($videos as $video):
-                        $counts = getLikeCounts($video['id'], $pdo);
-                        // Mocking visual elements that are just visual (progress and duration)
+                        $counts = [
+                            'likes'    => $reactions_map[$video['id']]['like']    ?? 0,
+                            'dislikes' => $reactions_map[$video['id']]['dislike'] ?? 0,
+                        ];
                         $progresso = rand(0, 100);
                         $duracao = rand(5, 45) . ':' . str_pad(rand(0, 59), 2, '0', STR_PAD_LEFT);
                     ?>
                         <div class="video-card">
                             <div class="video-thumb">
-                                <video muted onmouseover="this.play()" onmouseout="this.pause(); this.currentTime=0;">
+                                <video muted preload="none" poster="../ini_elementos_icon.png" data-thumb="1" onmouseover="this.play()" onmouseout="this.pause(); this.currentTime=0;">
                                     <source src="../Post/<?= htmlspecialchars($video['video_path']) ?>">
                                 </video>
                                 <div class="thumb-overlay">
@@ -258,10 +269,46 @@ $total_views = array_sum(array_column($videos, 'views_count'));
     function compartilharVideo(videoId, titulo) {
         const url = `${window.location.origin}/eco/post.php?id=${videoId}`;
         navigator.clipboard?.writeText(url)
-            .then(() => alert('<i data-lucide="check-circle" class="icon-sm"></i> Link copiado!\n' + url))
+            .then(() => alert('\u26a0\ufe0f Link copiado!\n' + url))
             .catch(() => alert('Link: ' + url));
     }
+
+    // ── Auto-gera thumbnail do 1º frame de cada vídeo (LAZY LOAD) ───────
+    (function () {
+        const vids = document.querySelectorAll('video[data-thumb="1"]');
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const vid = entry.target;
+                if (vid.preload === 'none') vid.preload = 'metadata';
+
+                vid.addEventListener('loadedmetadata', function () {
+                    if (!vid.dataset.thumbDone) vid.currentTime = 0.5;
+                }, { once: true });
+
+                vid.addEventListener('seeked', function () {
+                    if (vid.dataset.thumbDone) return;
+                    vid.dataset.thumbDone = '1';
+                    try {
+                        const canvas = document.createElement('canvas');
+                        canvas.width  = vid.videoWidth  || 320;
+                        canvas.height = vid.videoHeight || 180;
+                        canvas.getContext('2d').drawImage(vid, 0, 0, canvas.width, canvas.height);
+                        const dataURL = canvas.toDataURL('image/jpeg', 0.85);
+                        vid.setAttribute('poster', dataURL);
+                        vid.parentElement.style.backgroundImage    = 'url(' + dataURL + ')';
+                        vid.parentElement.style.backgroundSize     = 'cover';
+                        vid.parentElement.style.backgroundPosition = 'center';
+                    } catch (e) { /* CORS silencioso */ }
+                }, { once: true });
+
+                obs.unobserve(vid);
+            });
+        }, { rootMargin: '100px 0px', threshold: 0.1 });
+
+        vids.forEach(v => observer.observe(v));
+    })();
 </script>
-<script>lucide.createIcons();</script>
+<script>if (typeof lucide !== 'undefined') { lucide.createIcons(); }</script>
 </body>
 </html>

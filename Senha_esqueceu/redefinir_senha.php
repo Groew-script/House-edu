@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['senha'], $_POST['confi
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="recuperar.css?v=3.1">
     <title>House Edu - Nova Senha</title>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../assets/js/lucide.min.js"></script>
 </head>
 <body>
     <div class="floating-shape"></div>
@@ -137,7 +137,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['senha'], $_POST['confi
     </footer>
 
     <script>
-        lucide.createIcons();
+        if (typeof lucide !== 'undefined') { lucide.createIcons(); }
 
         // Toggle Password Visibility
         function setupToggle(inputId, toggleId, iconId) {
@@ -153,7 +153,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['senha'], $_POST['confi
                     input.type = 'password';
                     icon.setAttribute('data-lucide', 'eye');
                 }
-                lucide.createIcons();
+                if (typeof lucide !== 'undefined') { lucide.createIcons(); }
             });
         }
 

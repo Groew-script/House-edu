@@ -35,8 +35,9 @@ $meu_canal = $stmt_c->fetch();
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css?v=2.5">
-    <link rel="stylesheet" href="meuCanal.css?v=7.3">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="meuCanal.css?v=7.6">
+    <?php include '../includes/theme_loader.php'; ?>
+    <script src="../assets/js/lucide.min.js"></script>
     <title>Minhas Playlists - House Edu</title>
 </head>
 <body>
@@ -158,9 +159,10 @@ $meu_canal = $stmt_c->fetch();
         </div>
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="../assets/css/sweetalert2.min.css">
+    <script src="../assets/js/sweetalert2.all.min.js"></script>
     <script>
-        lucide.createIcons();
+        if (typeof lucide !== 'undefined') { lucide.createIcons(); }
 
         function confirmarDelecaoPlaylist(id) {
             Swal.fire({

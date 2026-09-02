@@ -58,8 +58,9 @@ $bar_colors = ['#004AAD', '#0077F2', '#3B82F6', '#60A5FA', '#93C5FD'];
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="inteAdm.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/lucide.min.js"></script>
+    <link rel="stylesheet" href="../assets/css/sweetalert2.min.css">
+    <script src="../assets/js/sweetalert2.all.min.js"></script>
     <style>
         /* ── Reset extra ───────────────────────────── */
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -772,7 +773,7 @@ $bar_colors = ['#004AAD', '#0077F2', '#3B82F6', '#60A5FA', '#93C5FD'];
 </main>
 
 <script>
-    lucide.createIcons();
+    if (typeof lucide !== 'undefined') { lucide.createIcons(); }
 
     // ── Countdown de refresh ──
     let seconds = 60;

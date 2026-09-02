@@ -70,8 +70,9 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     <title>House Edu - Editar Vídeo</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css?v=3.0">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/lucide.min.js"></script>
+    <link rel="stylesheet" href="../assets/css/sweetalert2.min.css">
+    <script src="../assets/js/sweetalert2.all.min.js"></script>
     <style>
         body { background-color: var(--bg-main) !important; font-family: 'Outfit', sans-serif; }
         .edit-page {
@@ -339,7 +340,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     </main>
 
     <script>
-        lucide.createIcons();
+        if (typeof lucide !== 'undefined') { lucide.createIcons(); }
         
         // Confirmar antes de sair se houver alterações
         let hasChanges = false;

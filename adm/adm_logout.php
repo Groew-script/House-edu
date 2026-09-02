@@ -21,8 +21,8 @@ if (isset($_SESSION['atividade_session_start'])) {
 
 logAtividade($pdo, $user_id, 'logout', $details);
 
-// Marca o usuário como offline no banco de dados
-$stmt_offline = $pdo->prepare("UPDATE users SET status = 'inactive', last_access = NOW() WHERE id = ?");
+// Atualiza ultimo acesso no logout sem desativar a conta
+$stmt_offline = $pdo->prepare("UPDATE users SET last_access = NOW() WHERE id = ?");
 $stmt_offline->execute([$user_id]);
 
 $_SESSION = [];

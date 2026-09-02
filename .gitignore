@@ -14,3 +14,5 @@ meuCanal/imagens/
 Thumbs.db
 Desktop.ini
 
+vendor/
+.DS_Store

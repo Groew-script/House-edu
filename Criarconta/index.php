@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="criar.css?v=3.0">
     <title>House Edu - Criar Conta</title>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../assets/js/lucide.min.js"></script>
 </head>
 <body>
     <!-- Floating background decorative shapes for high-performance premium design -->
@@ -203,7 +203,7 @@
 
     <script>
         // Inicializa os ícones do Lucide
-        lucide.createIcons();
+        if (typeof lucide !== 'undefined') { lucide.createIcons(); }
 
         // Alternador de Visibilidade da Senha
         const togglePasswordBtn = document.getElementById('togglePasswordBtn');
@@ -218,7 +218,7 @@
             } else {
                 togglePasswordIcon.setAttribute('data-lucide', 'eye');
             }
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined') { lucide.createIcons(); }
         });
 
         // Alternador de Visibilidade do Confirmar Senha
@@ -234,7 +234,7 @@
             } else {
                 toggleConfirmPasswordIcon.setAttribute('data-lucide', 'eye');
             }
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined') { lucide.createIcons(); }
         });
 
         // Validação avançada do formulário

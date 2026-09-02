@@ -43,7 +43,8 @@ try {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../assets/js/lucide.min.js"></script>
+    <?php include '../includes/theme_loader.php'; ?>
     <title>Notificações — House Edu</title>
     <style>
         :root {
@@ -59,6 +60,58 @@ try {
             --border-color: #E2E8F0;
             --radius: 24px;
         }
+
+        [data-theme="dark"] {
+            --primary: #3B82F6;
+            --primary-dark: #2563EB;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --bg-main: #0B1121;
+            --bg-card: #0F172A;
+            --text-dark: #F1F5F9;
+            --text-muted: #94A3B8;
+            --border-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        [data-theme="dark"] .nav-top {
+            background: rgba(15, 23, 42, 0.98) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        [data-theme="dark"] .btn-back-home {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        [data-theme="dark"] .btn-back-home:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        [data-theme="dark"] .badge-approved { background: rgba(16, 185, 129, 0.15); color: #34D399; }
+        [data-theme="dark"] .badge-pending { background: rgba(245, 158, 11, 0.15); color: #FBBF24; }
+        [data-theme="dark"] .badge-rejected { background: rgba(239, 68, 68, 0.15); color: #F87171; }
+        
+        [data-theme="dark"] .btn-link {
+            background: rgba(59, 130, 246, 0.1);
+            color: #60A5FA;
+        }
+        [data-theme="dark"] .btn-link:hover {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: transparent;
+            box-shadow: none;
+        }
+        
+        [data-theme="dark"] .btn-disabled {
+            background: transparent;
+            border-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+        }
+        
+        [data-theme="dark"] .empty-icon {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -296,7 +349,15 @@ try {
                         <span><?= htmlspecialchars(trim($message_limpa)) ?></span>
                     </div>
 
-                    <div class="notification-meta">
+                    <?php if (!empty($msg['link'])): ?>
+                        <div style="margin-top: 10px;">
+                            <a href="../<?= htmlspecialchars($msg['link']) ?>" class="btn btn-primary" style="padding: 6px 14px; font-size: 12px; border-radius: 20px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; background: #EF4444; color: white;">
+                                <i data-lucide="radio" style="width: 14px; height: 14px;"></i> Abrir Transmissão
+                            </a>
+                        </div>
+                    <?php endif; ?>
+
+                    <div class="notification-meta" style="margin-top: 10px;">
                         <i data-lucide="calendar" style="width: 14px;"></i> 
                         <?= date('d/m/Y \à\s H:i', strtotime($msg['created_at'])) ?>
                     </div>
@@ -375,7 +436,7 @@ try {
     </div>
 
     <script>
-        lucide.createIcons();
+        if (typeof lucide !== 'undefined') { lucide.createIcons(); }
     </script>
 </body>
 </html>

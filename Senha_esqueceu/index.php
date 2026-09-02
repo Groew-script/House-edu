@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="recuperar.css?v=3.0">
     <title>House Edu - Recuperar Senha</title>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../assets/js/lucide.min.js"></script>
 </head>
 <body>
     <!-- Floating background decorative shapes for high-performance premium design -->
@@ -166,7 +166,7 @@
 
     <script>
         // Inicializa os ícones do Lucide
-        lucide.createIcons();
+        if (typeof lucide !== 'undefined') { lucide.createIcons(); }
 
         // Validação básica do formulário antes de enviar
         document.querySelector('form').addEventListener('submit', function(e) {

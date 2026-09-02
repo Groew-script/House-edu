@@ -43,9 +43,11 @@ $iniciais = mb_strtoupper(mb_substr($dados_usuario['name'], 0, 2));
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/lucide.min.js"></script>
+    <link rel="stylesheet" href="../assets/css/sweetalert2.min.css">
+    <script src="../assets/js/sweetalert2.all.min.js"></script>
     <title>Meu Perfil — House Edu</title>
+    <?php include '../includes/theme_loader.php'; ?>
     <style>
         :root {
             --primary: #004AAD;
@@ -57,6 +59,74 @@ $iniciais = mb_strtoupper(mb_substr($dados_usuario['name'], 0, 2));
             --text-muted: #64748B;
             --border-color: #E2E8F0;
             --radius: 24px;
+        }
+
+        [data-theme="dark"] {
+            --primary: #3B82F6;
+            --primary-dark: #2563EB;
+            --primary-light: #60A5FA;
+            --bg-main: #0B1121;
+            --bg-card: #0F172A;
+            --text-dark: #F1F5F9;
+            --text-muted: #94A3B8;
+            --border-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        [data-theme="dark"] .nav-top {
+            background: rgba(15, 23, 42, 0.98) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        [data-theme="dark"] .btn-back-home {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        [data-theme="dark"] .btn-back-home:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        [data-theme="dark"] .profile-hero::before {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        [data-theme="dark"] .avatar {
+            background: #0B1121;
+            border-color: #0B1121;
+        }
+        
+        [data-theme="dark"] .card-icon {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        [data-theme="dark"] .channel-card {
+            background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+        }
+        
+        [data-theme="dark"] .btn-manage-channel {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        [data-theme="dark"] .btn-manage-channel:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        [data-theme="dark"] .btn-edit {
+            background: transparent;
+            color: var(--primary);
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+        [data-theme="dark"] .btn-edit:hover {
+            background: rgba(59, 130, 246, 0.1);
+        }
+        
+        [data-theme="dark"] .btn-logout {
+            background: transparent;
+            color: #F87171;
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+        [data-theme="dark"] .btn-logout:hover {
+            background: rgba(239, 68, 68, 0.1);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -373,7 +443,7 @@ $iniciais = mb_strtoupper(mb_substr($dados_usuario['name'], 0, 2));
     </div>
 
     <script>
-        lucide.createIcons();
+        if (typeof lucide !== 'undefined') { lucide.createIcons(); }
 
         function confirmarSair(url) {
             Swal.fire({

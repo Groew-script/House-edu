@@ -44,7 +44,7 @@ if(isset($_POST['email']) && isset($_POST['token']) && isset($_POST['nova_senha'
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../assets/js/lucide.min.js"></script>
     <link rel="stylesheet" href="../Login/login.css">
     <title>Confirmação - House Edu</title>
 </head>
@@ -69,7 +69,7 @@ if(isset($_POST['email']) && isset($_POST['token']) && isset($_POST['nova_senha'
         </div>
     </main>
     <script>
-        lucide.createIcons();
+        if (typeof lucide !== 'undefined') { lucide.createIcons(); }
     </script>
 </body>
 </html>

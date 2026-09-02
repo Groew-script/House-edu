@@ -306,7 +306,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirmar_delecao']))
         }
     </style>
     <title>Deletar Canal - House Edu</title>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../assets/js/lucide.min.js"></script>
 </head>
 <body>
     <a href="../index.php" class="brand">
@@ -342,6 +342,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirmar_delecao']))
         </form>
     </div>
     
-    <script>lucide.createIcons();</script>
+    <script>if (typeof lucide !== 'undefined') { lucide.createIcons(); }</script>
 </body>
 </html>

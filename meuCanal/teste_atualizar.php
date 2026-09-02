@@ -185,7 +185,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             font-weight: 700;
         }
     </style>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../assets/js/lucide.min.js"></script>
 </head>
 <body>
     <div class="container">
@@ -224,6 +224,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <a href="./" style="color: #004AAD; text-decoration: none;">← Voltar ao Canal</a>
         </p>
     </div>
-<script>lucide.createIcons();</script>
+<script>if (typeof lucide !== 'undefined') { lucide.createIcons(); }</script>
 </body>
 </html>

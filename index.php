@@ -78,16 +78,18 @@ function tempoRelativo($data) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" data-theme="<?= (isset($_SESSION['tema']) && in_array($_SESSION['tema'], ['dark', 'escuro'])) ? 'dark' : 'light' ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=4.0">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="style.css?v=4.5">
+    <script src="assets/js/lucide.min.js"></script>
+    <link rel="stylesheet" href="assets/css/sweetalert2.min.css">
+    <script src="assets/js/sweetalert2.all.min.js"></script>
+    <?php include 'includes/theme_loader.php'; ?>
     <title>House Edu - Plataforma de Capacitação</title>
     <style>
         .verified-badge {
@@ -190,7 +192,6 @@ function tempoRelativo($data) {
             </a>
         </div>
 
-        
         <form action="index.php" method="GET" class="busca-form">
             <input type="hidden" name="cat" value="<?= $cat_id ?>">
 
@@ -201,6 +202,9 @@ function tempoRelativo($data) {
         </form>
                 
         <aside class="sidebar">
+            <button id="themeToggle" class="btn btn-primary" title="Alternar Modo Claro / Escuro" style="background: transparent; border: 1px solid var(--color-bg-filter-active, #ccc); color: var(--color-text-main);">
+                <i data-lucide="<?= (isset($_SESSION['tema']) && in_array($_SESSION['tema'], ['dark', 'escuro'])) ? 'sun' : 'moon' ?>"></i>
+            </button>
 
             <?php if ($role_id == 1): ?>
                 <a href="adm/index.php" class="btn btn-primary" style="background: #10B981; border-color: #10B981; color: white !important;">
@@ -222,7 +226,72 @@ function tempoRelativo($data) {
 
                 <a href="perfil/index.php" class="btn btn-primary"><i data-lucide="user"></i> Perfil</a>
         </aside>
+
+        <!-- Botão Menu Hambúrguer (Visível no Celular/Tablet) -->
+        <button id="btnMobileMenu" class="btn-mobile-menu" onclick="openMobileDrawer()" aria-label="Abrir Menu">
+            <i data-lucide="menu"></i>
+        </button>
     </div>
+
+    <!-- Drawer Overlay & Container (Menu Lateral Mobile) -->
+    <div id="mobileDrawerOverlay" class="mobile-drawer-overlay" onclick="closeMobileDrawer()"></div>
+    <aside id="mobileDrawer" class="mobile-drawer">
+        <div class="drawer-header">
+            <div class="logo">
+                <img src="ini_elementos_icon.png" alt="Logo" class="main-logo" style="width: 36px; height: 36px;">
+                <span style="font-weight: 800; font-size: 16px; color: var(--color-primary);">House Edu.</span>
+            </div>
+            <button class="drawer-close-btn" onclick="closeMobileDrawer()" aria-label="Fechar Menu">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div class="drawer-body">
+            <button id="mobileThemeToggle" class="drawer-item-btn">
+                <i data-lucide="<?= (isset($_SESSION['tema']) && in_array($_SESSION['tema'], ['dark', 'escuro'])) ? 'sun' : 'moon' ?>"></i>
+                <span>Modo <?= (isset($_SESSION['tema']) && in_array($_SESSION['tema'], ['dark', 'escuro'])) ? 'Claro' : 'Escuro' ?></span>
+            </button>
+
+            <?php if ($role_id == 1): ?>
+                <a href="adm/index.php" class="drawer-item-link" style="color: #10B981;">
+                    <i data-lucide="shield"></i> Painel Admin
+                </a>
+            <?php endif; ?>
+
+            <?php if ($meu_canal): ?>
+                <a href="meuCanal/index.php" class="drawer-item-link">
+                    <i data-lucide="tv"></i> Meu Canal
+                </a>
+            <?php else: ?>
+                <button onclick="closeMobileDrawer(); document.getElementById('modalCanal').style.display='flex';" class="drawer-item-btn">
+                    <i data-lucide="plus-circle"></i> Criar Canal
+                </button>
+            <?php endif; ?>
+
+            <a href="notificacoes/notificacoes.php" class="drawer-item-link">
+                <i data-lucide="bell"></i> Notificações <?= $notif_count > 0 ? "<span class='badge'>$notif_count</span>" : "" ?>
+            </a>
+
+            <a href="perfil/index.php" class="drawer-item-link">
+                <i data-lucide="user"></i> Perfil
+            </a>
+
+            <!-- Accordion de Categorias no Celular -->
+            <div class="drawer-accordion">
+                <button class="drawer-accordion-header" onclick="toggleCategoriesAccordion()">
+                    <span style="display: flex; align-items: center; gap: 10px;">
+                        <i data-lucide="grid"></i> Categorias
+                    </span>
+                    <i data-lucide="chevron-down" id="accordionIcon" style="transition: transform 0.3s ease;"></i>
+                </button>
+                <div class="drawer-accordion-content" id="categoriesAccordion">
+                    <a href="index.php?cat=0&q=<?= urlencode($q) ?>" class="accordion-item <?= $cat_id == 0 ? 'active' : '' ?>">Todos</a>
+                    <?php foreach ($categorias_db as $c): ?>
+                        <a href="index.php?cat=<?= $c['id'] ?>&q=<?= urlencode($q) ?>" class="accordion-item <?= $cat_id == $c['id'] ? 'active' : '' ?>"><?= htmlspecialchars($c['name']) ?></a>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </div>
+    </aside>
 
     <div class="filter-bar">
         <div class="filter-item <?= $cat_id == 0 ? 'active' : '' ?>" onclick="window.location.href='index.php?cat=0&q=<?= urlencode($q) ?>'">Todos</div>
@@ -232,15 +301,20 @@ function tempoRelativo($data) {
     </div>
 
     <?php 
-    // Busca progresso recente (agora com limite maior, pois será um carrossel horizontal)
-    $stmt_recent = $pdo->prepare("SELECT p.*, v.title, v.video_path, c.name as channel_name 
-                                 FROM user_progress p 
-                                 JOIN videos v ON p.video_id = v.id 
-                                 LEFT JOIN channels c ON v.channel_id = c.id
-                                 WHERE p.user_id = ? AND p.status = 'watching'
-                                 ORDER BY p.updated_at DESC LIMIT 8");
-    $stmt_recent->execute([$user_id]);
-    $recent_progress = $stmt_recent->fetchAll();
+    // Busca progresso recente safely
+    $recent_progress = [];
+    try {
+        $stmt_recent = $pdo->prepare("SELECT p.*, v.title, v.video_path, c.name as channel_name 
+                                     FROM user_progress p 
+                                     JOIN videos v ON p.video_id = v.id 
+                                     LEFT JOIN channels c ON v.channel_id = c.id
+                                     WHERE p.user_id = ? AND p.status = 'watching'
+                                     ORDER BY p.updated_at DESC LIMIT 8");
+        $stmt_recent->execute([$user_id]);
+        $recent_progress = $stmt_recent->fetchAll();
+    } catch (Exception $e) {
+        $recent_progress = [];
+    }
 
     if ($recent_progress && empty($q) && $cat_id == 0): ?>
         <style>
@@ -339,16 +413,46 @@ function tempoRelativo($data) {
                         </div>
                     </div>
                 </div>
-<?php endforeach; ?>
-        <?php else: ?>
-            <div class="notfound" style="grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80px 20px; text-align: center; background: white; border-radius: 24px; border: 1px dashed #CBD5E1; box-shadow: 0 10px 30px rgba(0,74,173,0.02); margin-top: 20px;">
-                <div style="width: 80px; height: 80px; background: #F8FAFC; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; color: #94A3B8;">
-                    <i data-lucide="search-x" style="width: 40px; height: 40px;"></i>
+            <?php endforeach; ?>
+            <?php else: ?>
+            <?php if (empty($q) && $cat_id == 0): ?>
+                <!-- Estado sem nenhum vídeo publicado no sistema -->
+                <div class="notfound" style="grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 100px 20px; text-align: center; border-radius: 24px; border: 1px solid rgba(255,255,255,0.05); margin-top: 20px; position: relative; overflow: hidden; background: transparent;">
+                    <div style="position: relative; margin-bottom: 24px;">
+                        <div style="width: 80px; height: 80px; background: rgba(59, 130, 246, 0.05); border: 1px solid rgba(59, 130, 246, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--color-primary); box-shadow: 0 0 40px rgba(59, 130, 246, 0.1);">
+                            <i data-lucide="clapperboard" style="width: 40px; height: 40px;"></i>
+                        </div>
+                        <i data-lucide="sparkle" style="position: absolute; top: -10px; left: -20px; width: 16px; height: 16px; color: var(--color-primary); opacity: 0.5;"></i>
+                        <i data-lucide="sparkle" style="position: absolute; bottom: 10px; right: -20px; width: 12px; height: 12px; color: var(--color-primary); opacity: 0.3;"></i>
+                    </div>
+                    <h1 style="font-size: 26px; font-weight: 800; color: var(--color-primary); margin-bottom: 12px;">Nenhum vídeo publicado ainda</h1>
+                    <p style="font-size: 16px; color: var(--color-text-muted); max-width: 420px; line-height: 1.6;">Ainda não foi publicado nenhum conteúdo educativo na plataforma. Seja o primeiro a partilhar conhecimento!</p>
+                    <?php if ($meu_canal): ?>
+                        <a href="Post/" class="btn btn-primary" style="margin-top: 24px; background: var(--color-primary); color: white; border: none; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; border-radius: 50px; padding: 12px 28px; text-decoration: none; transition: all 0.3s ease;">
+                            <i data-lucide="plus-circle" style="width: 18px; height: 18px;"></i> Publicar Primeiro Vídeo
+                        </a>
+                    <?php else: ?>
+                        <button onclick="document.getElementById('modalCanal').style.display='flex'" class="btn btn-primary" style="margin-top: 24px; background: var(--color-primary); color: white; border: none; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; border-radius: 50px; padding: 12px 28px; transition: all 0.3s ease; cursor: pointer;">
+                            <i data-lucide="plus-circle" style="width: 18px; height: 18px;"></i> Publicar Primeiro Vídeo
+                        </button>
+                    <?php endif; ?>
                 </div>
-                <h1 style="font-size: 24px; font-weight: 800; color: #1B2559; margin-bottom: 8px;">Nenhum conteúdo encontrado</h1>
-                <p style="font-size: 15px; color: #64748B; max-width: 400px; line-height: 1.5;">Tente mudar o termo de pesquisa ou a categoria selecionada para encontrar o que procura.</p>
-                <button onclick="window.location.href='index.php'" class="btn btn-primary" style="margin-top: 24px; background: #F1F5F9; color: #1B2559; border: none; font-weight: 700;">Limpar Filtros</button>
-            </div>
+            <?php else: ?>
+                <!-- Estado sem resultados para filtro ou pesquisa -->
+                <div class="notfound" style="grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 100px 20px; text-align: center; border-radius: 24px; border: 1px solid rgba(255,255,255,0.05); margin-top: 20px; position: relative; overflow: hidden; background: transparent;">
+                    <div style="position: relative; margin-bottom: 24px;">
+                        <div style="width: 80px; height: 80px; background: rgba(59, 130, 246, 0.05); border: 1px solid rgba(59, 130, 246, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--color-primary); box-shadow: 0 0 40px rgba(59, 130, 246, 0.1);">
+                            <i data-lucide="search-x" style="width: 40px; height: 40px;"></i>
+                        </div>
+                        <i data-lucide="sparkle" style="position: absolute; top: -10px; left: -20px; width: 16px; height: 16px; color: var(--color-primary); opacity: 0.5;"></i>
+                    </div>
+                    <h1 style="font-size: 26px; font-weight: 800; color: var(--color-primary); margin-bottom: 12px;">Nenhum conteúdo encontrado</h1>
+                    <p style="font-size: 16px; color: var(--color-text-muted); max-width: 420px; line-height: 1.6;">Tente mudar o termo de pesquisa ou a categoria selecionada para encontrar o que procura.</p>
+                    <button onclick="window.location.href='index.php'" class="btn" style="margin-top: 24px; background: rgba(59, 130, 246, 0.1); color: var(--color-primary); border: 1px solid rgba(59, 130, 246, 0.3); font-weight: 700; display: inline-flex; align-items: center; gap: 8px; border-radius: 50px; padding: 12px 24px; transition: all 0.3s ease; cursor: pointer;">
+                        <i data-lucide="filter" style="width: 18px; height: 18px;"></i> Limpar Filtros
+                    </button>
+                </div>
+            <?php endif; ?>
         <?php endif; ?>
 
         <?php if ($total_pages > 1): ?>
@@ -517,6 +621,92 @@ function tempoRelativo($data) {
             }
         });
 
+        // ── Theme Toggle Logic ───────
+        const themeToggleBtn = document.getElementById('themeToggle');
+        if(themeToggleBtn) {
+            const initialTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            themeToggleBtn.innerHTML = `<i data-lucide="${initialTheme === 'dark' ? 'sun' : 'moon'}"></i>`;
+            if (typeof lucide !== 'undefined') { lucide.createIcons(); }
+
+            themeToggleBtn.addEventListener('click', () => {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                
+                themeToggleBtn.innerHTML = `<i data-lucide="${newTheme === 'dark' ? 'sun' : 'moon'}"></i>`;
+                if (typeof lucide !== 'undefined') { lucide.createIcons(); }
+
+                fetch('api/atualizar_tema.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tema: newTheme })
+                }).catch(err => console.error("Erro ao salvar tema:", err));
+            });
+        }
+
+        // ── Mobile Drawer Controls ───────
+        function openMobileDrawer() {
+            document.getElementById('mobileDrawer').classList.add('active');
+            document.getElementById('mobileDrawerOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileDrawer() {
+            document.getElementById('mobileDrawer').classList.remove('active');
+            document.getElementById('mobileDrawerOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function toggleCategoriesAccordion() {
+            const accordion = document.getElementById('categoriesAccordion');
+            const icon = document.getElementById('accordionIcon');
+            accordion.classList.toggle('open');
+            if (accordion.classList.contains('open')) {
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Mobile Theme Toggle Sync
+        const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+        if (mobileThemeToggle) {
+            mobileThemeToggle.addEventListener('click', () => {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+
+                mobileThemeToggle.querySelector('span').innerText = `Modo ${newTheme === 'dark' ? 'Claro' : 'Escuro'}`;
+                mobileThemeToggle.querySelector('i').setAttribute('data-lucide', newTheme === 'dark' ? 'sun' : 'moon');
+                if (typeof lucide !== 'undefined') { lucide.createIcons(); }
+
+                fetch('api/atualizar_tema.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tema: newTheme })
+                }).catch(err => console.error("Erro ao salvar tema:", err));
+            });
+        }
+
+        <?php if (isset($_GET['abrir_modal_canal']) || (isset($_GET['erro']) && $_GET['erro'] === 'sem_canal')): ?>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('modalCanal');
+            if (modal) modal.style.display = 'flex';
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: 'Crie o seu Canal',
+                    text: 'Precisa de criar um canal para poder publicar os seus vídeos na plataforma.',
+                    icon: 'info',
+                    confirmButtonText: 'Criar Canal Agora',
+                    confirmButtonColor: '#3B82F6'
+                });
+            }
+        });
+        <?php endif; ?>
     </script>
 </body>
 </html>

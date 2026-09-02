@@ -14,6 +14,47 @@
   --bg:         #F8FAFC;
 }
 
+[data-theme="dark"] {
+  --blue:       #3B82F6;
+  --blue-dark:  #2563EB;
+  --blue-light: rgba(59, 130, 246, 0.15);
+  --teal:       #38BDF8;
+  --text:       #F1F5F9;
+  --muted:      #94A3B8;
+  --line:       rgba(255, 255, 255, 0.05);
+  --white:      #0F172A;
+  --bg:         #0B1121;
+}
+
+[data-theme="dark"] nav, [data-theme="dark"] .navegacao {
+  background: rgba(15, 23, 42, 0.98) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .nav-badge, [data-theme="dark"] .nav-canal-badge {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.3);
+  color: #60A5FA;
+}
+
+[data-theme="dark"] .channel-hero {
+  background: linear-gradient(125deg, #0B1121 0%, #0F172A 45%, #1E293B 100%);
+}
+[data-theme="dark"] .channel-avatar {
+  background: linear-gradient(135deg, #1E293B, #3B82F6);
+  border-color: #0B1121;
+}
+[data-theme="dark"] .btn-secondary-action {
+  background: transparent;
+}
+[data-theme="dark"] .btn-secondary-action:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+[data-theme="dark"] .stat-pill {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: transparent;
+}
+
 body {
   font-family: 'DM Sans', sans-serif;
   background: var(--bg);
@@ -626,4 +667,26 @@ nav, .navegacao {
 }
 .playlist-card:hover .thumb-overlay {
     background: rgba(15, 23, 42, 0.75);
+}
+
+/* ── Responsive Overrides for meuCanal ── */
+@media screen and (max-width: 600px) {
+  .channel-hero-content {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .channel-actions {
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+  }
+  .channel-stats {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    width: 100% !important;
+  }
+  .videos-grid {
+    grid-template-columns: 1fr !important;
+  }
 }
